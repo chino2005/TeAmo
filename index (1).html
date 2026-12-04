@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro cielo ✦</title>
+<meta name="theme-color" content="#0b0a24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --night:#0b0a24;
+    --night2:#17123f;
+    --violet:#3b2a7a;
+    --rose:#ff7eb6;
+    --gold:#ffd98a;
+    --ice:#cfe6ff;
+    --text:#eef0ff;
+    --muted:#a9a7d6;
+    --glass:rgba(255,255,255,.07);
+    --glass-b:rgba(255,255,255,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Quicksand',sans-serif;
+    color:var(--text);
+    background:linear-gradient(180deg,var(--night) 0%,var(--night2) 45%,#2a1a55 75%,#4a2360 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    line-height:1.7;
+  }
+  #sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+  main,header,footer,nav{position:relative;z-index:2}
+  section{padding:110px 22px;max-width:1000px;margin:0 auto}
+  h1,h2{font-family:'Playfair Display',serif;font-weight:700}
+  h2{font-size:clamp(1.8rem,5vw,2.8rem);text-align:center;margin-bottom:12px;
+     background:linear-gradient(90deg,var(--gold),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{text-align:center;color:var(--muted);margin-bottom:50px;font-weight:300}
+  .script{font-family:'Dancing Script',cursive}
+
+  /* ---------- NAV ---------- */
+  nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;
+      padding:12px;background:linear-gradient(180deg,rgba(11,10,36,.85),transparent);backdrop-filter:blur(4px);z-index:20}
+  nav a{cursor:pointer;color:var(--ice);text-decoration:none;font-size:.82rem;padding:6px 14px;border-radius:30px;
+        border:1px solid transparent;transition:.3s;letter-spacing:.5px}
+  nav a:hover{border-color:var(--glass-b);background:var(--glass);color:var(--gold)}
+
+  /* ---------- HERO ---------- */
+  header{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+  .moon{
+    width:130px;height:130px;border-radius:50%;margin-bottom:34px;
+    background:radial-gradient(circle at 35% 35%,#fffbe8,#ffe9a8 55%,#e8c26a 100%);
+    box-shadow:0 0 60px 18px rgba(255,217,138,.35),0 0 140px 50px rgba(255,126,182,.18);
+    animation:float 6s ease-in-out infinite;position:relative;
+  }
+  .moon::after{content:"";position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 70% 60%,rgba(0,0,0,.08) 0 12%,transparent 13%),
+               radial-gradient(circle at 30% 70%,rgba(0,0,0,.07) 0 8%,transparent 9%),
+               radial-gradient(circle at 55% 25%,rgba(0,0,0,.06) 0 6%,transparent 7%)}
+  @keyframes float{50%{transform:translateY(-14px)}}
+  .eyebrow{letter-spacing:6px;font-size:.78rem;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(2.6rem,9vw,5.8rem);line-height:1.1;margin-bottom:10px}
+  h1 .name{font-family:'Dancing Script',cursive;font-weight:700;
+    background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose));background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .tagline{max-width:560px;color:var(--ice);font-weight:300;font-size:1.1rem;margin:14px auto 36px;min-height:3.4em}
+  .btn{display:inline-block;padding:14px 34px;border-radius:40px;border:1px solid var(--gold);color:var(--gold);
+       text-decoration:none;font-weight:600;letter-spacing:1px;background:rgba(255,217,138,.06);cursor:pointer;
+       font-family:inherit;font-size:1rem;transition:.35s}
+  .btn:hover{background:var(--gold);color:var(--night);box-shadow:0 0 30px rgba(255,217,138,.5);transform:translateY(-2px)}
+  .scroll-hint{position:absolute;bottom:26px;color:var(--muted);font-size:.8rem;letter-spacing:3px;animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translateY(8px);opacity:.5}}
+
+  /* ---------- COUNTER ---------- */
+  .counter{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}
+  .count-box{background:var(--glass);border:1px solid var(--glass-b);border-radius:22px;padding:28px 10px;text-align:center;
+             backdrop-filter:blur(8px);transition:.4s}
+  .count-box:hover{transform:translateY(-6px);border-color:var(--rose);box-shadow:0 10px 40px rgba(255,126,182,.2)}
+  .count-box b{display:block;font-family:'Playfair Display',serif;font-size:2.6rem;color:var(--gold)}
+  .count-box span{color:var(--muted);font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+
+  /* ---------- LETTER ---------- */
+  .letter{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.03));
+          border:1px solid var(--glass-b);border-radius:26px;padding:clamp(26px,5vw,60px);
+          backdrop-filter:blur(10px);box-shadow:0 20px 70px rgba(0,0,0,.35);position:relative}
+  .letter::before{content:"“";position:absolute;top:-20px;left:26px;font-family:'Playfair Display',serif;font-size:7rem;color:var(--rose);opacity:.5}
+  .letter p{font-size:1.12rem;margin-bottom:1.1em;color:#f1f1ff;min-height:1.7em}
+  .letter .sign{font-family:'Dancing Script',cursive;font-size:2.2rem;color:var(--gold);text-align:right;margin-top:20px}
+  .caret::after{content:"▍";color:var(--gold);animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- CONSTELLATION ---------- */
+  .constellation{position:relative;height:460px;border:1px solid var(--glass-b);border-radius:26px;
+    background:radial-gradient(ellipse at 50% 40%,rgba(120,90,220,.18),transparent 70%),rgba(5,4,25,.55);overflow:hidden}
+  .constellation svg{position:absolute;inset:0;width:100%;height:100%}
+  .constellation line{stroke:var(--gold);stroke-width:1.2;stroke-dasharray:600;stroke-dashoffset:600;opacity:.7;
+                      filter:drop-shadow(0 0 4px var(--gold));animation:draw 1.2s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .cstar{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border:none;background:none;cursor:pointer}
+  .cstar::before{content:"✦";font-size:26px;color:var(--ice);text-shadow:0 0 12px var(--ice);display:block;
+                 animation:twinkle 2.4s infinite alternate;transition:.3s}
+  .cstar:hover::before{transform:scale(1.5)}
+  .cstar.on::before{color:var(--gold);text-shadow:0 0 18px var(--gold),0 0 40px var(--rose);animation:none}
+  @keyframes twinkle{from{opacity:.45}to{opacity:1}}
+  .reason{max-width:640px;margin:26px auto 0;text-align:center;font-size:1.15rem;min-height:84px;color:var(--ice);
+          font-family:'Playfair Display',serif;font-style:italic;transition:opacity .4s}
+  .progress{text-align:center;color:var(--muted);font-size:.85rem;letter-spacing:2px}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;padding-left:0}
+  .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);
+    background:linear-gradient(var(--gold),var(--rose),transparent)}
+  .event{position:relative;width:50%;padding:0 40px 50px 0;text-align:right;opacity:0;transform:translateY(30px);transition:1s}
+  .event.show{opacity:1;transform:none}
+  .event:nth-child(even){margin-left:50%;padding:0 0 50px 40px;text-align:left}
+  .event::after{content:"♥";position:absolute;right:-11px;top:4px;color:var(--rose);font-size:1.3rem;
+                text-shadow:0 0 14px var(--rose);background:var(--night2);border-radius:50%;line-height:1}
+  .event:nth-child(even)::after{right:auto;left:-11px}
+  .event .date{color:var(--gold);font-size:.8rem;letter-spacing:3px;text-transform:uppercase}
+  .event h3{font-family:'Playfair Display',serif;margin:4px 0;font-size:1.35rem}
+  .event p{color:var(--muted);font-size:.97rem}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .polaroid{background:#fdfcff;color:#2a2350;padding:12px 12px 18px;border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.45);
+            transition:.5s;transform:rotate(var(--r,0deg))}
+  .polaroid:nth-child(odd){--r:-2.5deg}.polaroid:nth-child(even){--r:2.2deg}
+  .polaroid:hover{transform:rotate(0) scale(1.06);z-index:3}
+  .polaroid .ph{aspect-ratio:1;border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+                background:linear-gradient(135deg,#d9cfff,#ffd1e6);font-size:3rem}
+  .polaroid img{width:100%;height:100%;object-fit:cover}
+  .polaroid figcaption{font-family:'Quicksand',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:2px;text-align:center;margin-top:12px}
+  .made{margin-top:34px}
+  .made-top{display:block;font-family:'Dancing Script',cursive;font-size:clamp(1.6rem,5vw,2.4rem);color:var(--ice)}
+  .made-name{display:block;font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.6rem,9vw,5rem);line-height:1.1;
+    background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose));background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;
+    filter:drop-shadow(0 0 18px rgba(255,126,182,.4))}
+
+  /* ---------- WISH ---------- */
+  .wish{text-align:center}
+  .wish-card{background:var(--glass);border:1px solid var(--glass-b);border-radius:26px;padding:50px 24px;backdrop-filter:blur(8px)}
+  #wishText{font-family:'Dancing Script',cursive;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--gold);min-height:3em;margin:26px 0}
+
+  /* ---------- FOOTER ---------- */
+  footer{text-align:center;padding:90px 20px 70px}
+  footer .big{font-family:'Dancing Script',cursive;font-size:clamp(2.4rem,8vw,4.6rem);color:var(--rose);text-shadow:0 0 30px rgba(255,126,182,.5)}
+  footer small{display:block;margin-top:22px;color:var(--muted)}
+  .heart-btn{cursor:pointer;display:inline-block;font-size:3rem;margin:20px 0;animation:beat 1.3s infinite;user-select:none}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+
+  /* ---------- MUSIC ---------- */
+  #music{position:fixed;right:18px;bottom:18px;z-index:30;width:48px;height:48px;border-radius:50%;
+         border:1px solid var(--glass-b);background:rgba(11,10,36,.7);color:var(--gold);font-size:1.3rem;cursor:pointer;
+         backdrop-filter:blur(6px);transition:.3s}
+  #music:hover{box-shadow:0 0 20px var(--gold)}
+
+  .floaty{position:fixed;pointer-events:none;z-index:50;animation:rise 3.2s ease-out forwards}
+  @keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+  .reveal{opacity:0;transform:translateY(34px);transition:1s}
+  .reveal.show{opacity:1;transform:none}
+
+  /* ---------- PÁGINAS ---------- */
+  .page{display:none}
+  .page.active{display:block;animation:pageIn .9s ease both}
+  header.page.active{display:flex}
+  @keyframes pageIn{from{opacity:0;transform:translateY(24px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+  .page-nav{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:56px}
+  .btn.ghost{border-color:var(--glass-b);color:var(--muted);background:transparent}
+  .btn.ghost:hover{background:var(--glass);color:var(--text);box-shadow:none}
+  nav a.current{color:var(--gold);border-color:var(--gold);background:var(--glass)}
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:26px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--glass-b);transition:.4s}
+  .dots i.on{background:var(--gold);box-shadow:0 0 10px var(--gold);transform:scale(1.4)}
+
+  @media(max-width:700px){
+    .timeline::before{left:12px}
+    .event,.event:nth-child(even){width:100%;margin-left:0;padding:0 0 40px 40px;text-align:left}
+    .event::after,.event:nth-child(even)::after{left:1px;right:auto}
+    .constellation{height:400px}
+    nav a{padding:5px 9px;font-size:.74rem}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+<canvas id="sky"></canvas>
+
+<nav id="nav">
+  <a data-go="inicio">Inicio</a>
+  <a data-go="tiempo">Tiempo</a>
+  <a data-go="carta">Carta</a>
+  <a data-go="estrellas">Estrellas</a>
+  <a data-go="historia">Historia</a>
+  <a data-go="fotos">Fotos</a>
+  <a data-go="deseo">Deseo</a>
+  <a data-go="final">Final</a>
+</nav>
+
+<!-- ============ INICIO ============ -->
+<header id="inicio" class="page active" data-page="inicio">
+  <div class="moon"></div>
+  <div class="eyebrow">Una dedicatoria para ti</div>
+  <h1><span class="name">Nuestro cielo</span></h1>
+  <p class="tagline" id="tagline"></p>
+  <a class="btn" id="startBtn" data-go="tiempo">Descubre tu cielo ✦</a>
+  <div class="scroll-hint">DESLIZA ↓</div>
+</header>
+
+<main>
+  <!-- ============ CONTADOR ============ -->
+  <section id="tiempo" class="page" data-page="tiempo">
+    <h2>Cada segundo contigo cuenta</h2>
+    <p class="sub">Desde que empezamos a brillar juntos…</p>
+    <div class="counter">
+      <div class="count-box"><b id="c-years">0</b><span>Años</span></div>
+      <div class="count-box"><b id="c-months">0</b><span>Meses</span></div>
+      <div class="count-box"><b id="c-days">0</b><span>Días</span></div>
+      <div class="count-box"><b id="c-hours">0</b><span>Horas</span></div>
+      <div class="count-box"><b id="c-mins">0</b><span>Minutos</span></div>
+      <div class="count-box"><b id="c-secs">0</b><span>Segundos</span></div>
+    </div>
+    <p class="sub" style="margin-top:30px" id="totalDays"></p>
+      <div class="page-nav"><a class="btn ghost" data-go="inicio">← Volver</a><a class="btn" data-go="carta">Continuar con mi carta ✦</a></div>
+    <div class="dots"></div>
+  </section>
+
+  <!-- ============ CARTA ============ -->
+  <section id="carta" class="page" data-page="carta">
+    <h2>Una carta para ti</h2>
+    <p class="sub">Escrita con todo lo que a veces me cuesta decir en voz alta</p>
+    <div class="letter" id="letter"></div>
+      <div class="page-nav"><a class="btn ghost" data-go="tiempo">← Volver</a><a class="btn" data-go="estrellas">Descubrir mis razones ✦</a></div>
+    <div class="dots"></div>
+  </section>
+
+  <!-- ============ CONSTELACIÓN ============ -->
+  <section id="estrellas" class="page" data-page="estrellas">
+    <h2>Tu constelación</h2>
+    <p class="sub">Toca cada estrella y descubre por qué eres mi lugar favorito del universo</p>
+    <div class="constellation" id="constellation"><svg id="lines"></svg></div>
+    <div class="reason" id="reason">✦ Toca una estrella ✦</div>
+    <div class="progress" id="progress"></div>
+      <div class="page-nav"><a class="btn ghost" data-go="carta">← Volver</a><a class="btn" data-go="historia">Nuestra historia ✦</a></div>
+    <div class="dots"></div>
+  </section>
+
+  <!-- ============ HISTORIA ============ -->
+  <section id="historia" class="page" data-page="historia">
+    <h2>Nuestra historia</h2>
+    <p class="sub">Los momentos que se volvieron estrellas</p>
+    <div class="timeline" id="timeline"></div>
+      <div class="page-nav"><a class="btn ghost" data-go="estrellas">← Volver</a><a class="btn" data-go="fotos">Ver nuestros recuerdos ✦</a></div>
+    <div class="dots"></div>
+  </section>
+
+  <!-- ============ FOTOS ============ -->
+  <section id="fotos" class="page" data-page="fotos">
+    <h2>Nuestros recuerdos</h2>
+    <p class="sub">Instantes que guardo como tesoros</p>
+    <div class="gallery" id="gallery"></div>
+      <div class="page-nav"><a class="btn ghost" data-go="historia">← Volver</a><a class="btn" data-go="deseo">Pedir un deseo ✦</a></div>
+    <div class="dots"></div>
+  </section>
+
+  <!-- ============ DESEO ============ -->
+  <section id="deseo" class="page wish" data-page="deseo">
+    <h2>Pide un deseo</h2>
+    <p class="sub">Dicen que las estrellas fugaces los cumplen. Yo ya tengo el mío: tú.</p>
+    <div class="wish-card">
+      <div id="wishText">✧</div>
+      <button class="btn" id="wishBtn">Lanzar una estrella fugaz 🌠</button>
+    </div>
+      <div class="page-nav"><a class="btn ghost" data-go="fotos">← Volver</a><a class="btn" data-go="final">Un último detalle ✦</a></div>
+    <div class="dots"></div>
+  </section>
+</main>
+
+<footer id="final" class="page" data-page="final">
+  <div class="big" id="finalLine"></div>
+  <div class="heart-btn" id="heart" title="Tócame ♥">❤</div>
+  <small>Toca el corazón… 💫</small>
+  <div class="made" id="madeBy"></div>
+  <div class="page-nav"><a class="btn ghost" data-go="deseo">← Volver</a><a class="btn" data-go="inicio">Volver a empezar ↺</a></div>
+    <div class="dots"></div>
+</footer>
+
+<button id="music" title="Música" aria-label="Música">♪</button>
+<audio id="audio" loop></audio>
+
+<script>
+/* =====================================================================
+   ✏️  PERSONALIZA AQUÍ  ✏️   (todo lo demás funciona solo)
+   ===================================================================== */
+const CONFIG = {
+  herName: "Mi amor",                 // Su nombre o apodo
+  yourName: "VICTOR CHINO",           // Tu nombre (firma de la carta y final)
+  startDate: "2026-06-06T00:00:00",   // 6 de junio de 2026: el día en que la conociste
+  music: "mixcass.mp3",               // Súbela a GitHub junto a index.html, con este nombre exacto
+
+  taglines: [
+    "Entre millones de estrellas, mi favorita eres tú.",
+    "Contigo, hasta el silencio brilla.",
+    "Este cielo lo hice solo para ti."
+  ],
+
+  letter: [
+    "Hola, mi amor. Quería hacerte algo diferente, algo que pudieras abrir cada vez que necesites recordar lo mucho que te quiero.",
+    "Desde que llegaste, mis días tienen otro color. Me enseñaste que el amor está en lo pequeño: un mensaje a medianoche, una risa sin motivo, una mano que aprieta la mía.",
+    "Gracias por tu paciencia, por tu ternura y por ser tú, con todo lo que eres. No cambiaría ni un solo instante a tu lado.",
+    "Prometo seguir eligiéndote cada día, cuidarte, hacerte reír y construir contigo un cielo lleno de estrellas nuevas."
+  ],
+  letterEnding: "Siempre tuyo,",
+
+  // Razones (una por estrella, puedes añadir o quitar)
+  reasons: [
+    "Por tu sonrisa, que ilumina hasta mis peores días.",
+    "Por la forma en que me escuchas como si el mundo se detuviera.",
+    "Por tu risa, mi sonido favorito.",
+    "Por abrazarme cuando no sé cómo pedirlo.",
+    "Por ser mi calma y mi aventura al mismo tiempo.",
+    "Por creer en mí incluso cuando yo dudo.",
+    "Por tus ojos, donde me pierdo con gusto.",
+    "Por existir, y por elegirme a mí."
+  ],
+
+  // Línea de tiempo (cambia fechas y textos)
+  timeline: [
+    { date: "Primer encuentro", title: "6 de junio de 2026", text: "Nos conocimos, y aún no sabía que ese día cambiaría mi vida para siempre." },
+    { date: "Primera cita",     title: "Nervios y sonrisas", text: "Recuerdo cada detalle: lo que dijimos, lo que callamos y cómo se me detuvo el tiempo." },
+    { date: "6 de junio de 2026", title: "Conociéndonos", text: "Poco a poco nos estamos conociendo: cada charla, cada risa y cada silencio contigo me hacen querer saber más de ti." },
+    { date: "Varias salidas",   title: "Nuestros planes", text: "En cada salida contigo descubrí que cualquier lugar es hermoso si estás tú." },
+    { date: "Hoy",              title: "Y seguimos escribiendo", text: "Con muchas estrellas por descubrir aún." }
+  ],
+
+  // Fotos: sube foto1.jpg ... foto6.jpg a GitHub, en la misma carpeta que index.html.
+  // Mientras no existan, se muestra el emoji.
+  photos: [
+    { img: "foto1.jpg", emoji: "🌙", caption: "NUESTRA PRIMERA FOTO" },
+    { img: "foto2.jpg", emoji: "🌸", caption: "ESE DIA PERFECTO" },
+    { img: "foto3.jpg", emoji: "🌄", caption: "MIRADOR" },
+    { img: "foto4.jpg", emoji: "💌", caption: "DECLARACION" },
+    { img: "foto5.jpg", emoji: "🤡", caption: "TU PAYASITO" },
+    { img: "foto6.jpg", emoji: "💖", caption: "MI VIDA" }
+  ],
+
+  wishes: [
+    "Deseo despertar a tu lado muchos años más.",
+    "Deseo que nunca se nos acaben las ganas de sorprendernos.",
+    "Deseo verte reír todos los días de mi vida.",
+    "Deseo que juntos lleguemos a todos los lugares que soñamos.",
+    "Deseo que nuestro cielo nunca se apague."
+  ],
+
+  finalLine: "Te amo, hasta las estrellas y de regreso."
+};
+
+/* =====================================================================
+   ⚙️  MOTOR DE LA PÁGINA
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+
+/* ---- Textos básicos ---- */
+document.title = `Nuestro cielo ✦ ${CONFIG.herName}`;
+document.querySelector("h1 .name").textContent = "Nuestro cielo";
+$("finalLine").textContent = CONFIG.finalLine;
+$("madeBy").innerHTML = `<span class="made-top">hecho con amor por</span><span class="made-name">${CONFIG.yourName}</span>`;
+
+/* ---- Tagline con efecto máquina de escribir rotativo ---- */
+(function tag(){
+  const el = $("tagline"); let i = 0, j = 0, del = false;
+  (function tick(){
+    const t = CONFIG.taglines[i];
+    el.textContent = t.slice(0, j);
+    if(!del && j < t.length){ j++; setTimeout(tick, 55); }
+    else if(!del){ del = true; setTimeout(tick, 2200); }
+    else if(j > 0){ j--; setTimeout(tick, 22); }
+    else { del = false; i = (i + 1) % CONFIG.taglines.length; setTimeout(tick, 400); }
+  })();
+})();
+
+/* ---- Contador del tiempo juntos ---- */
+(function counter(){
+  const start = new Date(CONFIG.startDate);
+  function upd(){
+    const now = new Date();
+    let y = now.getFullYear() - start.getFullYear();
+    let m = now.getMonth() - start.getMonth();
+    let d = now.getDate() - start.getDate();
+    if(d < 0){ m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if(m < 0){ y--; m += 12; }
+    const diff = now - start;
+    $("c-years").textContent = Math.max(y,0);
+    $("c-months").textContent = Math.max(m,0);
+    $("c-days").textContent = Math.max(d,0);
+    $("c-hours").textContent = Math.floor(diff/36e5) % 24;
+    $("c-mins").textContent = Math.floor(diff/6e4) % 60;
+    $("c-secs").textContent = Math.floor(diff/1e3) % 60;
+    $("totalDays").textContent = `Son ${Math.floor(diff/864e5).toLocaleString("es")} días de amor… y los que faltan.`;
+  }
+  upd(); setInterval(upd, 1000);
+})();
+
+/* ---- Carta con efecto de escritura al hacerse visible ---- */
+(function letter(){
+  const box = $("letter");
+  const ps = CONFIG.letter.map(() => { const p = document.createElement("p"); box.appendChild(p); return p; });
+  const sign = document.createElement("div"); sign.className = "sign"; box.appendChild(sign);
+  let started = false;
+  async function type(el, text, speed){
+    el.classList.add("caret");
+    for(let k = 1; k <= text.length; k++){ el.textContent = text.slice(0,k); await new Promise(r => setTimeout(r, speed)); }
+    el.classList.remove("caret");
+  }
+  async function run(){
+    for(let i = 0; i < ps.length; i++) await type(ps[i], CONFIG.letter[i], 22);
+    await type(sign, `${CONFIG.letterEnding} ${CONFIG.yourName} ♥`, 60);
+  }
+  new IntersectionObserver((es, ob) => {
+    if(es[0].isIntersecting && !started){ started = true; run(); ob.disconnect(); }
+  }, {threshold:.25}).observe(box);
+})();
+
+/* ---- Constelación interactiva ---- */
+(function constellation(){
+  const wrap = $("constellation"), svg = $("lines"), out = $("reason"), prog = $("progress");
+  const n = CONFIG.reasons.length;
+  // Posiciones (en %) formando un corazón-constelación; se adaptan al nº de razones
+  const base = [[50,88],[27,62],[16,36],[30,16],[50,32],[70,16],[84,36],[73,62]];
+  const pts = CONFIG.reasons.map((_, i) => base[i] || [10 + Math.random()*80, 10 + Math.random()*80]);
+  const found = new Set(); let last = null;
+  const updateProg = () => prog.textContent = `${found.size} / ${n} estrellas encontradas`;
+  updateProg();
+  pts.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.className = "cstar"; b.style.left = p[0] + "%"; b.style.top = p[1] + "%";
+    b.setAttribute("aria-label", "Estrella " + (i+1));
+    b.addEventListener("click", () => {
+      out.style.opacity = 0;
+      setTimeout(() => { out.textContent = "“" + CONFIG.reasons[i] + "”"; out.style.opacity = 1; }, 200);
+      if(!b.classList.contains("on")){
+        b.classList.add("on"); found.add(i);
+        if(last !== null){
+          const r = wrap.getBoundingClientRect(), a = pts[last], c = p;
+          const ln = document.createElementNS("http://www.w3.org/2000/svg","line");
+          ln.setAttribute("x1", a[0]+"%"); ln.setAttribute("y1", a[1]+"%");
+          ln.setAttribute("x2", c[0]+"%"); ln.setAttribute("y2", c[1]+"%");
+          svg.appendChild(ln);
+        }
+        last = i; updateProg(); burst(b);
+        if(found.size === n){
+          const ln = document.createElementNS("http://www.w3.org/2000/svg","line");
+          ln.setAttribute("x1", pts[n-1][0]+"%"); ln.setAttribute("y1", pts[n-1][1]+"%");
+          ln.setAttribute("x2", pts[0][0]+"%");   ln.setAttribute("y2", pts[0][1]+"%");
+          svg.appendChild(ln);
+          setTimeout(() => { out.textContent = "✦ Completaste tu constelación: eres cada una de mis razones ✦"; floatEmojis(["💖","✨","⭐"], 24); }, 900);
+        }
+      }
+    });
+    wrap.appendChild(b);
+  });
+})();
+
+/* ---- Línea de tiempo ---- */
+(function timeline(){
+  const t = $("timeline");
+  CONFIG.timeline.forEach(e => {
+    const d = document.createElement("div"); d.className = "event";
+    d.innerHTML = `<div class="date">${e.date}</div><h3>${e.title}</h3><p>${e.text}</p>`;
+    t.appendChild(d);
+  });
+})();
+
+/* ---- Galería ---- */
+(function gallery(){
+  const g = $("gallery");
+  CONFIG.photos.forEach(p => {
+    const f = document.createElement("figure"); f.className = "polaroid";
+    const inner = p.img ? `<img src="${p.img}" alt="${p.caption}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${p.emoji}'))">` : p.emoji;
+    f.innerHTML = `<div class="ph">${inner}</div><figcaption>${p.caption}</figcaption>`;
+    g.appendChild(f);
+  });
+})();
+
+/* ---- Deseo + estrella fugaz ---- */
+let wi = 0;
+$("wishBtn").addEventListener("click", () => {
+  shoot(true);
+  $("wishText").textContent = CONFIG.wishes[wi++ % CONFIG.wishes.length];
+  floatEmojis(["🌠","✨"], 8);
+});
+
+/* ---- Corazón final ---- */
+$("heart").addEventListener("click", () => { floatEmojis(["❤","💖","💗","💕","💘"], 40); });
+
+/* ---- Música ---- */
+(function music(){
+  const a = $("audio"), b = $("music");
+  if(!CONFIG.music){ b.style.display = "none"; return; }
+  a.src = CONFIG.music; let on = false;
+  b.addEventListener("click", () => {
+    on = !on; on ? a.play() : a.pause(); b.textContent = on ? "❚❚" : "♪";
+  });
+  a.volume = .6;
+  // Los navegadores bloquean el autoplay: la música arranca con el primer toque o clic en la página.
+  let userPaused = false;
+  b.addEventListener("click", () => { userPaused = !on; });
+  const startOnFirstTouch = () => {
+    if(!on && !userPaused){ a.play().then(() => { on = true; b.textContent = "❚❚"; }).catch(()=>{}); }
+    removeEventListener("pointerdown", startOnFirstTouch);
+  };
+  addEventListener("pointerdown", startOnFirstTouch);
+})();
+
+
+/* ---- Navegación entre páginas ---- */
+const PAGES = ["inicio","tiempo","carta","estrellas","historia","fotos","deseo","final"];
+function go(id, push = true){
+  if(!PAGES.includes(id)) id = "inicio";
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.dataset.page === id));
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("current", a.dataset.go === id));
+  const idx = PAGES.indexOf(id);
+  document.querySelectorAll(".dots").forEach(d => {
+    if(!d.children.length) d.innerHTML = PAGES.map(() => "<i></i>").join("");
+    [...d.children].forEach((c, i) => c.classList.toggle("on", i === idx));
+  });
+  window.scrollTo({top:0, behavior:"instant"});
+  if(push) history.pushState({id}, "", "#" + id);
+  if(id === "final") floatEmojis(["💖","✨"], 12);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-go]");
+  if(t){ e.preventDefault(); go(t.dataset.go); }
+});
+addEventListener("popstate", () => go(location.hash.slice(1) || "inicio", false));
+go(location.hash.slice(1) || "inicio", false);
+
+/* ---- Aparición al hacer scroll ---- */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add("show"); }), {threshold:.15});
+document.querySelectorAll(".reveal,.event").forEach(el => io.observe(el));
+
+/* ---- Emojis flotantes ---- */
+function floatEmojis(list, count){
+  for(let i = 0; i < count; i++){
+    setTimeout(() => {
+      const s = document.createElement("span"); s.className = "floaty";
+      s.textContent = list[Math.floor(Math.random()*list.length)];
+      s.style.left = Math.random()*95 + "vw"; s.style.bottom = "-40px";
+      s.style.fontSize = (18 + Math.random()*30) + "px";
+      s.style.animationDuration = (2.4 + Math.random()*2.4) + "s";
+      document.body.appendChild(s); setTimeout(() => s.remove(), 5200);
+    }, i * 70);
+  }
+}
+function burst(el){
+  const r = el.getBoundingClientRect();
+  for(let i = 0; i < 10; i++){
+    const s = document.createElement("span"); s.textContent = "✦";
+    Object.assign(s.style, {position:"fixed", left:r.left+13+"px", top:r.top+13+"px", color:"#ffd98a", zIndex:60,
+                            pointerEvents:"none", transition:"all .9s ease-out", fontSize:"12px"});
+    document.body.appendChild(s);
+    const a = Math.random()*Math.PI*2, d = 40 + Math.random()*50;
+    requestAnimationFrame(() => { s.style.transform = `translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`; s.style.opacity = 0; });
+    setTimeout(() => s.remove(), 1000);
+  }
+}
+
+/* =====================================================================
+   🌌  CIELO ANIMADO (canvas): estrellas, parallax, fugaces y estela
+   ===================================================================== */
+const cv = $("sky"), cx = cv.getContext("2d");
+let W, H, stars = [], shooting = [], trail = [], mx = 0, my = 0;
+function resize(){
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  stars = Array.from({length: Math.min(260, Math.floor(W*H/6500))}, () => ({
+    x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.6 + .2,
+    t: Math.random()*6.28, v: .01 + Math.random()*.03, z: Math.random()
+  }));
+}
+addEventListener("resize", resize); resize();
+addEventListener("mousemove", e => {
+  mx = (e.clientX - W/2) / W; my = (e.clientY - H/2) / H;
+  trail.push({x:e.clientX, y:e.clientY, life:1});
+});
+addEventListener("touchmove", e => { const t = e.touches[0]; trail.push({x:t.clientX, y:t.clientY, life:1}); }, {passive:true});
+addEventListener("click", e => { if(e.target.closest("button,a,.heart-btn")) return; trail.push(...Array.from({length:8}, () => ({x:e.clientX+(Math.random()-.5)*30, y:e.clientY+(Math.random()-.5)*30, life:1}))); });
+
+function shoot(forced){
+  shooting.push({x: Math.random()*W*.8 + W*.2, y: Math.random()*H*.4, vx: -(6 + Math.random()*5), vy: 3 + Math.random()*3, life: 1, big: !!forced});
+}
+setInterval(() => { if(Math.random() < .55) shoot(); }, 3500);
+
+(function loop(){
+  cx.clearRect(0,0,W,H);
+  stars.forEach(s => {
+    s.t += s.v;
+    const a = .35 + Math.sin(s.t)*.35 + .3;
+    const ox = mx * 18 * s.z, oy = my * 18 * s.z + scrollY * -.04 * s.z;
+    cx.globalAlpha = Math.max(0, Math.min(1, a));
+    cx.fillStyle = s.z > .8 ? "#ffe9b8" : "#e6ecff";
+    cx.beginPath(); cx.arc(s.x + ox, ((s.y + oy) % H + H) % H, s.r, 0, 6.28); cx.fill();
+  });
+  shooting = shooting.filter(s => s.life > 0);
+  shooting.forEach(s => {
+    const len = s.big ? 150 : 90;
+    const g = cx.createLinearGradient(s.x, s.y, s.x - s.vx*len/8, s.y - s.vy*len/8);
+    g.addColorStop(0, "rgba(255,255,255,"+s.life+")"); g.addColorStop(1, "rgba(255,255,255,0)");
+    cx.globalAlpha = 1; cx.strokeStyle = g; cx.lineWidth = s.big ? 3 : 2;
+    cx.beginPath(); cx.moveTo(s.x, s.y); cx.lineTo(s.x - s.vx*len/8, s.y - s.vy*len/8); cx.stroke();
+    s.x += s.vx; s.y += s.vy; s.life -= .012;
+  });
+  trail = trail.filter(p => p.life > 0);
+  trail.forEach(p => {
+    cx.globalAlpha = p.life; cx.fillStyle = "#ffd98a";
+    cx.beginPath(); cx.arc(p.x, p.y, 2.2*p.life + .5, 0, 6.28); cx.fill(); p.life -= .03;
+  });
+  cx.globalAlpha = 1;
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
